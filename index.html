@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик ТО | Maintenance Planner</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/500.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/700.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Планировщик ТО</h1>
+        <p>Управление техническим обслуживанием оборудования</p>
+        <div class="storage-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            Данные сохраняются автоматически в браузере
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">Новая запись</h2>
+        <form id="maintenanceForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="equipName">Название оборудования *</label>
+                    <input type="text" id="equipName" required placeholder="Например: Станок ЧПУ-1">
+                </div>
+                <div class="form-group">
+                    <label for="lastDate">Дата последнего ТО *</label>
+                    <input type="date" id="lastDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="interval">Интервал (в днях) *</label>
+                    <input type="number" id="interval" min="1" required placeholder="Например: 30">
+                </div>
+                <div class="form-group">
+                    <label for="responsible">Ответственное лицо *</label>
+                    <input type="text" id="responsible" required placeholder="ФИО сотрудника">
+                </div>
+                <div class="form-group full-width">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" rows="2" placeholder="Дополнительная информация о состоянии..."></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Добавить в журнал</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="section-title">
+            Журнал оборудования 
+            <span id="recordCount" style="font-size: 0.8em; color: var(--text-secondary); font-weight: 400; margin-left: 10px;">(0 записей)</span>
+        </h2>
+        <div class="table-wrapper">
+            <table id="equipmentTable">
+                <thead>
+                    <tr>
+                        <th>Оборудование</th>
+                        <th>Последнее ТО</th>
+                        <th>Интервал</th>
+                        <th>Следующее ТО</th>
+                        <th>Ответственный</th>
+                        <th>Статус</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <div class="empty-state-icon">📂</div>
+                <p>Записи отсутствуют. Добавьте оборудование с помощью формы выше.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Уведомление -->
+<div id="notification"></div>
+<script src="script.js"></script>
+</body>
+</html>
+
